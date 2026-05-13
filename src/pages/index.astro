@@ -4,25 +4,25 @@ const links = [
     label: "Photography",
     href: "#",
     description: "Visual stories through the lens",
-    icon: "📷",
+    bg: "linear-gradient(160deg, #2c2a24 0%, #161510 100%)",
   },
   {
     label: "Personal Blog",
     href: "#",
     description: "Thoughts, ideas, and writing",
-    icon: "✍️",
+    bg: "linear-gradient(160deg, #242420 0%, #131210 100%)",
   },
   {
     label: "GitHub",
     href: "https://github.com/qingyiwang",
     description: "Code and open-source projects",
-    icon: "💻",
+    bg: "linear-gradient(160deg, #20201c 0%, #0e0e0c 100%)",
   },
   {
     label: "PM Portfolio",
     href: "#",
     description: "Product management case studies",
-    icon: "📋",
+    bg: "linear-gradient(160deg, #282824 0%, #141412 100%)",
   },
 ];
 ---
@@ -34,131 +34,177 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Qingyi Wang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #0f0f13;
-        color: #e2e2e8;
+        font-family: 'Inter', -apple-system, sans-serif;
+        background: #f4f0e8;
+        color: #1a1a18;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 48px 24px;
+        padding: 64px 24px;
       }
 
-      .profile {
+      header {
         text-align: center;
-        margin-bottom: 40px;
+        margin-bottom: 52px;
       }
 
-      .avatar {
-        width: 88px;
-        height: 88px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #7c3aed, #3b82f6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        margin: 0 auto 16px;
+      .name {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #1a1a18;
       }
 
-      .profile h1 {
-        font-size: 1.5rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        margin-bottom: 6px;
+      .divider {
+        width: 32px;
+        height: 1px;
+        background: #1a1a18;
+        margin: 14px auto 12px;
+        opacity: 0.35;
       }
 
-      .profile p {
-        font-size: 0.9rem;
-        color: #888;
+      .tagline {
+        font-size: 0.65rem;
+        font-weight: 300;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #7a7870;
       }
 
       .links {
         width: 100%;
-        max-width: 460px;
+        max-width: 580px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
       }
 
       .link-card {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        background: #16161f;
-        border: 1px solid #2a2a35;
-        border-radius: 12px;
-        padding: 16px 20px;
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
         text-decoration: none;
-        color: inherit;
-        transition: border-color 0.2s, transform 0.15s, background 0.2s;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.10), 0 4px 16px rgba(0,0,0,0.07);
+        transition: box-shadow 0.35s ease, transform 0.3s ease;
       }
 
       .link-card:hover {
-        border-color: #7c3aed;
-        background: #1a1425;
-        transform: translateY(-2px);
+        box-shadow: 0 6px 28px rgba(0,0,0,0.22), 0 2px 8px rgba(0,0,0,0.10);
+        transform: translateY(-4px);
       }
 
-      .link-icon {
-        font-size: 1.4rem;
-        flex-shrink: 0;
+      .card-bg {
+        position: absolute;
+        inset: 0;
+        transition: transform 0.55s ease;
       }
 
-      .link-text { flex: 1; }
-
-      .link-label {
-        font-size: 0.95rem;
-        font-weight: 600;
-        margin-bottom: 2px;
+      .link-card:hover .card-bg {
+        transform: scale(1.025);
       }
 
-      .link-desc {
-        font-size: 0.8rem;
-        color: #777;
+      /* Vignette — darker edges like photographic paper */
+      .card-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at 50% 20%, transparent 45%, rgba(0,0,0,0.42) 100%);
       }
 
-      .link-arrow {
-        color: #444;
+      /* Text legibility gradient at bottom */
+      .card-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 20px 24px;
+        background: linear-gradient(to top, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.18) 65%, transparent 100%);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-label {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+        color: #f5f1e8;
+        line-height: 1.1;
+        margin-bottom: 5px;
+      }
+
+      .card-desc {
+        font-size: 0.63rem;
+        font-weight: 300;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: rgba(245, 241, 232, 0.52);
+      }
+
+      .card-arrow {
         font-size: 1rem;
+        color: rgba(245, 241, 232, 0.35);
+        transition: color 0.25s, transform 0.25s;
         flex-shrink: 0;
-        transition: color 0.2s;
+        padding-bottom: 2px;
       }
 
-      .link-card:hover .link-arrow { color: #a78bfa; }
+      .link-card:hover .card-arrow {
+        color: rgba(245, 241, 232, 0.88);
+        transform: translate(3px, -3px);
+      }
 
       footer {
         margin-top: 48px;
-        font-size: 0.75rem;
-        color: #444;
+        font-size: 0.62rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #b0ada4;
       }
     </style>
   </head>
   <body>
-    <div class="profile">
-      <div class="avatar">Q</div>
-      <h1>Qingyi Wang</h1>
-      <p>Product Manager · Photographer · Builder</p>
-    </div>
+    <header>
+      <h1 class="name">Qingyi Wang</h1>
+      <div class="divider"></div>
+      <p class="tagline">Product Manager &middot; Photographer &middot; Builder</p>
+    </header>
 
     <div class="links">
       {links.map((link) => (
-        <a href={link.href} class="link-card" target={link.href.startsWith("http") ? "_blank" : "_self"} rel="noopener noreferrer">
-          <span class="link-icon">{link.icon}</span>
-          <div class="link-text">
-            <div class="link-label">{link.label}</div>
-            <div class="link-desc">{link.description}</div>
+        <a
+          href={link.href}
+          class="link-card"
+          target={link.href.startsWith("http") ? "_blank" : "_self"}
+          rel="noopener noreferrer"
+        >
+          <div class="card-bg" style={`background: ${link.bg}`}></div>
+          <div class="card-content">
+            <div>
+              <div class="card-label">{link.label}</div>
+              <div class="card-desc">{link.description}</div>
+            </div>
+            <span class="card-arrow">↗</span>
           </div>
-          <span class="link-arrow">→</span>
         </a>
       ))}
     </div>
 
-    <footer>© {new Date().getFullYear()} Qingyi Wang</footer>
+    <footer>&copy; {new Date().getFullYear()} Qingyi Wang</footer>
   </body>
 </html>
